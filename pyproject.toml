@@ -1,0 +1,52 @@
+# Shanhai Memory - AI Agent Memory Layer
+
+[project]
+name = "shanhai-memory"
+version = "0.1.0"
+description = "AI Agent Memory Layer — 双层记忆架构，让LLM Agent拥有持久记忆"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Cainer"}
+]
+keywords = ["ai", "agent", "memory", "llm", "embedding", "semantic-search"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "numpy>=1.21.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0.0"]
+local = ["sentence-transformers>=2.0.0"]
+cli = ["rich>=13.0.0", "click>=8.0.0"]
+all = ["shanhai-memory[openai,local,cli]"]
+dev = ["pytest>=7.0.0", "pytest-cov>=4.0.0"]
+
+[project.scripts]
+shanhai = "shanhai.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Cainer/shanhai-memory"
+Repository = "https://github.com/Cainer/shanhai-memory"
+Documentation = "https://github.com/Cainer/shanhai-memory#readme"
+Issues = "https://github.com/Cainer/shanhai-memory/issues"
+
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
